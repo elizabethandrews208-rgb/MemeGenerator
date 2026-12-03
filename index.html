@@ -1,0 +1,174 @@
+ <!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>MemeLab – Free Meme Generator</title>
+<meta name="description" content="Make memes in seconds. Pick a template or upload your own image, add your text and download.">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <linearGradient id="gPop" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#7b2ff7"/><stop offset="1" stop-color="#ff2e93"/></linearGradient>
+    <linearGradient id="gYel" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffe45c"/><stop offset="1" stop-color="#ffb800"/></linearGradient>
+    <linearGradient id="gCy" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#19d3ff"/><stop offset="1" stop-color="#4f7bff"/></linearGradient>
+  </defs>
+</svg>
+
+<header class="nav">
+  <a class="brand" href="#top"><span class="logo" aria-hidden="true">😂</span>MemeLab</a>
+  <nav aria-label="Main"><a href="#make">Make a meme</a><a href="#examples">Examples</a><a href="#how">How it works</a><a href="#tips">Tips</a></nav>
+</header>
+
+<main id="top">
+  <!-- HERO -->
+  <section class="hero">
+    <div class="orb o1"></div><div class="orb o2"></div>
+    <div class="wrap hero-grid">
+      <div>
+        <span class="pill">⚡ Free · No sign-up · No watermark</span>
+        <h1>Turn any moment into a <em>meme.</em></h1>
+        <p>Pick a template or upload your own photo, add your caption and download in seconds. Everything stays on your device.</p>
+        <a class="btn" href="#make">Make a meme</a>
+        <a class="btn ghost" href="#examples">See examples</a>
+      </div>
+      <div class="hero-art">
+        <svg viewBox="0 0 520 460" role="img" aria-label="A laughing face meme with the caption 'When it works on the first try'">
+          <circle cx="260" cy="230" r="205" fill="#fff" opacity=".12"/>
+          <g transform="rotate(-5 260 230)">
+            <rect x="80" y="40" width="360" height="360" rx="22" fill="#fff"/>
+            <rect x="92" y="52" width="336" height="336" rx="14" fill="url(#gCy)"/>
+            <circle cx="260" cy="228" r="112" fill="url(#gYel)"/>
+            <path d="M200 196q16-22 32 0M288 196q16-22 32 0" fill="none" stroke="#2b1a00" stroke-width="9" stroke-linecap="round"/>
+            <path d="M190 242h140a70 62 0 0 1-140 0z" fill="#2b1a00"/><path d="M212 268a50 34 0 0 0 96 0z" fill="#ff5a7a"/>
+            <path d="M334 214c10 20 14 34 6 44-12 4-18-12-6-44z" fill="#6ee7ff"/>
+            <g font-family="Impact,'Arial Black',Arial,sans-serif" font-size="38" font-weight="900" text-anchor="middle" fill="#fff" stroke="#111" stroke-width="7" paint-order="stroke" stroke-linejoin="round">
+              <text x="260" y="104">WHEN IT WORKS</text><text x="260" y="370">ON THE FIRST TRY</text></g>
+          </g>
+          <g fill="url(#gYel)"><path d="M446 80l8 18 20 2-15 13 5 20-18-10-18 10 5-20-15-13 20-2z"/><circle cx="52" cy="110" r="9"/><circle cx="470" cy="340" r="11"/></g>
+          <g fill="#ff2e93"><circle cx="40" cy="330" r="8"/><circle cx="486" cy="200" r="7"/></g>
+        </svg>
+      </div>
+    </div>
+  </section>
+
+  <!-- GENERATOR -->
+  <section class="sec" id="make">
+    <div class="wrap">
+      <div class="head"><span class="eyebrow">Meme maker</span><h2>Create yours in 3 clicks</h2></div>
+
+      <div class="maker">
+        <div class="preview">
+          <canvas id="canvas" width="600" height="600" role="img" aria-label="Meme preview"></canvas>
+          <div class="actions">
+            <button class="btn" id="download">⬇ Download PNG</button>
+            <button class="btn ghost-d" id="copy">Copy image</button>
+            <button class="btn ghost-d" id="random">🎲 Surprise me</button>
+          </div>
+          <p id="msg" class="msg" role="status" aria-live="polite"></p>
+        </div>
+
+        <div class="panel">
+          <h3>1. Pick an image</h3>
+          <div class="templates" id="templates" role="group" aria-label="Templates"></div>
+          <label class="upload" id="drop"><input type="file" id="file" accept="image/*" hidden><span>📁 Upload your own image</span><small>or drag and drop it here</small></label>
+
+          <h3>2. Add your text</h3>
+          <label class="f">Top text<input id="topText" maxlength="90" placeholder="When the code works"></label>
+          <label class="f">Bottom text<input id="botText" maxlength="90" placeholder="and you don’t know why"></label>
+
+          <h3>3. Style it</h3>
+          <div class="grid2">
+            <label class="f">Font<select id="font">
+              <option value="Impact, 'Arial Black', 'Helvetica Neue', Arial, sans-serif">Impact (classic)</option>
+              <option value="'Arial Black', Arial, sans-serif">Arial Black</option>
+              <option value="'Comic Sans MS', 'Comic Neue', cursive">Comic</option>
+              <option value="Georgia, serif">Serif</option>
+              <option value="'Courier New', monospace">Typewriter</option>
+            </select></label>
+            <label class="f">Text colour<input type="color" id="color" value="#ffffff"></label>
+            <label class="f">Outline colour<input type="color" id="stroke" value="#000000"></label>
+            <label class="chk"><input type="checkbox" id="upper" checked> ALL CAPS</label>
+          </div>
+          <label class="f">Text size <b id="sizeV">56</b><input type="range" id="size" min="20" max="120" value="56"></label>
+          <label class="f">Outline thickness <b id="strokeV">7</b><input type="range" id="sw" min="0" max="16" value="7"></label>
+          <div class="grid2">
+            <label class="f">Top text position<input type="range" id="topPos" min="0" max="60" value="3"></label>
+            <label class="f">Bottom text position<input type="range" id="botPos" min="0" max="60" value="3"></label>
+          </div>
+          <button class="btn ghost-d full" id="reset">Reset</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- EXAMPLES (filled by script) -->
+  <section class="sec alt" id="examples">
+    <div class="wrap">
+      <div class="head"><span class="eyebrow">Inspiration</span><h2>Need a laugh? Try these</h2><p>Click any example to remix it in the maker.</p></div>
+      <div class="cards" id="exCards"></div>
+    </div>
+  </section>
+
+  <!-- HOW IT WORKS -->
+  <section class="sec" id="how">
+    <div class="wrap">
+      <div class="head"><span class="eyebrow">How it works</span><h2>Meme-making made simple</h2></div>
+      <div class="cards">
+        <article class="card">
+          <div class="pic"><svg viewBox="0 0 300 180" role="img" aria-label="Pictures to choose from"><rect width="300" height="180" fill="#f1e9ff"/><rect x="34" y="40" width="62" height="62" rx="10" fill="url(#gYel)"/><rect x="118" y="30" width="62" height="62" rx="10" fill="url(#gCy)"/><rect x="202" y="48" width="62" height="62" rx="10" fill="url(#gPop)"/><circle cx="65" cy="71" r="14" fill="#fff"/><path d="M130 82l16-26 12 18 8-10 10 18z" fill="#fff"/><path d="M220 80h26M233 67v26" stroke="#fff" stroke-width="7" stroke-linecap="round"/><path d="M60 132h180" stroke="#7b2ff7" stroke-width="7" stroke-linecap="round" opacity=".5"/></svg></div>
+          <h3>1. Choose an image</h3><p>Pick a built-in template or upload any photo from your device.</p>
+        </article>
+        <article class="card">
+          <div class="pic"><svg viewBox="0 0 300 180" role="img" aria-label="Text being typed into a speech bubble"><rect width="300" height="180" fill="#fff0f7"/><path d="M50 40h200a16 16 0 0 1 16 16v54a16 16 0 0 1-16 16h-110l-34 28v-28H50a16 16 0 0 1-16-16V56a16 16 0 0 1 16-16z" fill="url(#gPop)"/><g font-family="Impact,'Arial Black',sans-serif" font-size="30" fill="#fff" text-anchor="middle"><text x="150" y="92">YOUR TEXT</text></g><rect x="214" y="68" width="6" height="30" fill="#ffe45c"/></svg></div>
+          <h3>2. Add your caption</h3><p>Type your top and bottom text and see it appear instantly.</p>
+        </article>
+        <article class="card">
+          <div class="pic"><svg viewBox="0 0 300 180" role="img" aria-label="Download arrow and sharing"><rect width="300" height="180" fill="#e9f8ff"/><rect x="96" y="28" width="108" height="124" rx="16" fill="url(#gCy)"/><path d="M150 54v50M130 86l20 20 20-20" fill="none" stroke="#fff" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/><rect x="122" y="122" width="56" height="10" rx="5" fill="#fff"/><g fill="url(#gYel)"><circle cx="50" cy="50" r="10"/><circle cx="256" cy="130" r="12"/><circle cx="246" cy="40" r="7"/></g></svg></div>
+          <h3>3. Download and share</h3><p>Save your meme as a PNG and post it anywhere you like.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- TIPS -->
+  <section class="sec alt" id="tips">
+    <div class="wrap split">
+      <div class="tips-art">
+        <svg viewBox="0 0 480 400" role="img" aria-label="A phone showing a meme with likes and laughing reactions">
+          <rect x="10" y="10" width="460" height="380" rx="34" fill="url(#gPop)"/>
+          <circle cx="410" cy="70" r="80" fill="#ffe45c" opacity=".35"/><circle cx="60" cy="350" r="90" fill="#19d3ff" opacity=".3"/>
+          <rect x="150" y="30" width="180" height="340" rx="30" fill="#1b1035"/><rect x="160" y="48" width="160" height="304" rx="18" fill="#fff"/>
+          <rect x="170" y="62" width="140" height="140" rx="12" fill="url(#gCy)"/><circle cx="240" cy="132" r="42" fill="url(#gYel)"/><path d="M222 124q8-10 16 0M246 124q8-10 16 0" fill="none" stroke="#2b1a00" stroke-width="5" stroke-linecap="round"/><path d="M220 142h40a20 18 0 0 1-40 0z" fill="#2b1a00"/>
+          <g font-family="Impact,'Arial Black',sans-serif" font-size="17" text-anchor="middle" fill="#fff" stroke="#111" stroke-width="4" paint-order="stroke"><text x="240" y="86">ME EXPLAINING</text><text x="240" y="194">TO MY FRIENDS</text></g>
+          <rect x="170" y="216" width="90" height="10" rx="5" fill="#d9d2ee"/><rect x="170" y="236" width="60" height="10" rx="5" fill="#ece8f8"/>
+          <g transform="translate(176 266)"><rect width="62" height="30" rx="15" fill="#ffe9f3"/><text x="14" y="21" font-size="16">❤️</text><text x="36" y="21" font-size="14" font-family="system-ui" font-weight="700" fill="#ff2e93">2.4k</text></g>
+          <g transform="translate(246 266)"><rect width="62" height="30" rx="15" fill="#fff6cc"/><text x="14" y="21" font-size="16">😂</text><text x="36" y="21" font-size="14" font-family="system-ui" font-weight="700" fill="#b88700">9k</text></g>
+          <g font-size="34"><text x="60" y="130">😂</text><text x="360" y="230">🔥</text><text x="380" y="110">❤️</text></g>
+        </svg>
+      </div>
+      <div>
+        <span class="eyebrow">Tips</span>
+        <h2>Make it funnier</h2>
+        <ul class="tips">
+          <li><span>1</span><div><h3>Keep it short</h3><p>Fewer words land harder. Aim for a setup on top and a punchline below.</p></div></li>
+          <li><span>2</span><div><h3>Match the image to the feeling</h3><p>The best memes pair a clear expression with a relatable situation.</p></div></li>
+          <li><span>3</span><div><h3>Use a thick outline</h3><p>White text with a black outline stays readable on any picture.</p></div></li>
+          <li><span>4</span><div><h3>Use photos you have the right to share</h3><p>Upload your own pictures, or ones you have permission to use.</p></div></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="wrap foot-in">
+    <a class="brand light" href="#top"><span class="logo" aria-hidden="true">😂</span>MemeLab</a>
+    <small>Your images never leave your device. Everything runs in your browser.</small>
+  </div>
+</footer>
+<script src="script.js"></script>
+</body>
+</html>
